@@ -1,5 +1,7 @@
 # Settings specific to the Mac mini.
 {
+  imports = [ ./fish.nix ];
+
   home.username = "drew";
   home.homeDirectory = "/Users/drew";
 

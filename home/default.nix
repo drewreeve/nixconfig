@@ -1,6 +1,14 @@
 # Home-manager modules shared by every machine.
 {
-  imports = [ ./git.nix ];
+  imports = [
+    ./fish.nix
+    ./git.nix
+  ];
+
+  home.sessionVariables = {
+    EDITOR = "nvim";
+    VISUAL = "nvim";
+  };
 
   # Let home-manager install and manage itself.
   programs.home-manager.enable = true;
