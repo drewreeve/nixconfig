@@ -4,11 +4,7 @@
     ./atuin.nix
     ./fish.nix
     ./git.nix
+    ./neovim.nix
     ./starship.nix
   ];
-
-  home.sessionVariables = {
-    EDITOR = "nvim";
-    VISUAL = "nvim";
-  };
 }
