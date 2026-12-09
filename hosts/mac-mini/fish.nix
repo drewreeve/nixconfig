@@ -26,4 +26,10 @@
       source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.fish
     end
   '';
+
+  # OrbStack's docker, kubectl and orb, added to the end of PATH by
+  # OrbStack's own script so any change OrbStack makes to it still applies
+  programs.fish.shellInit = ''
+    source ~/.orbstack/shell/init2.fish 2>/dev/null; or true
+  '';
 }
