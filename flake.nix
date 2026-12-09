@@ -28,15 +28,22 @@
     in
     {
       darwinConfigurations.mac-mini = nix-darwin.lib.darwinSystem {
-        modules = [ ./hosts/mac-mini/darwin.nix ];
-      };
-
-      homeConfigurations."drew@mac-mini" = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.aarch64-darwin;
-        extraSpecialArgs = { inherit inputs; };
         modules = [
-          ./home
-          ./hosts/mac-mini/home.nix
+          ./hosts/mac-mini/darwin.nix
+          home-manager.darwinModules.home-manager
+          {
+            home-manager = {
+              # Use the system's nixpkgs, and install into
+              # /etc/profiles/per-user rather than ~/.nix-profile
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              extraSpecialArgs = { inherit inputs; };
+              users.drew.imports = [
+                ./home
+                ./hosts/mac-mini/home.nix
+              ];
+            };
+          }
         ];
       };
 

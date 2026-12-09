@@ -26,6 +26,10 @@
       source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.fish
     end
 
+    # Packages from home-manager, ahead of the rest of Nix. nix-darwin's shell
+    # setup would add these, but it's turned off (see darwin.nix)
+    fish_add_path --global /etc/profiles/per-user/$USER/bin
+
     # nix-darwin's commands, such as darwin-rebuild
     fish_add_path --global --append /run/current-system/sw/bin
   '';

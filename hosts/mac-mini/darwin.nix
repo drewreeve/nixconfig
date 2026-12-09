@@ -6,6 +6,7 @@
   nix.enable = false;
 
   system.primaryUser = "drew";
+  users.users.drew.home = "/Users/drew";
 
   # Leave /etc/zshrc, /etc/zshenv and /etc/bashrc as they are: they hold the
   # Determinate installer's Nix setup
