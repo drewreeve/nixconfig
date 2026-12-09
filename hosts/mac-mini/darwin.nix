@@ -15,7 +15,14 @@
 
   homebrew = {
     enable = true;
-    casks = [ "orbstack" ];
+    casks = [
+      "1password-cli"
+      "appcleaner"
+      "codex"
+      "keepassxc"
+      "orbstack"
+      "rectangle-pro"
+    ];
   };
 
   # The nix-darwin release this machine was first set up with. It decides
