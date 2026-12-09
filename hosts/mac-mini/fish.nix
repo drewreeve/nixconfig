@@ -25,6 +25,9 @@
     if test -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.fish
       source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.fish
     end
+
+    # nix-darwin's commands, such as darwin-rebuild
+    fish_add_path --global --append /run/current-system/sw/bin
   '';
 
   # OrbStack's docker, kubectl and orb, added to the end of PATH by
