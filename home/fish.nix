@@ -42,4 +42,16 @@
       '';
     };
   };
+
+  # fzf binds ctrl-t, alt-c and ctrl-r. It loads from conf.d, before atuin's
+  # hook in config.fish, so atuin's ctrl-r wins. Until fzf is set up by
+  # home-manager.
+  xdg.configFile."fish/conf.d/fzf.fish".text = ''
+    status is-interactive; or return
+
+    if type -q fzf
+      set -gx FZF_DEFAULT_COMMAND 'fd --type f --hidden --exclude .git'
+      fzf --fish | source
+    end
+  '';
 }
