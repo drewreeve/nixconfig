@@ -30,6 +30,11 @@
       rebase.autosquash = true;
       push.autoSetupRemote = true;
       merge.conflictstyle = "zdiff3";
+
+      url."https://github.com/".insteadOf = [
+        "git@github.com:"
+        "ssh://git@github.com/"
+      ];
     };
 
     # Machine-specific settings that stay out of this repo

@@ -56,8 +56,6 @@ in
       aliases.co = "pr checkout";
       telemetry = "disabled";
     };
-    # ~/.gitconfig.local already points git at `gh auth git-credential`
-    gitCredentialHelper.enable = false;
   };
 
   # Read by ripgrep and fd for searches anywhere under the home folder
