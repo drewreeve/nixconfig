@@ -3,11 +3,6 @@
   # load. Once those tools are set up by home-manager, this can move into
   # programs.fish.shellInit.
   xdg.configFile."fish/conf.d/00env.fish".text = ''
-    # Don't automatically activate mise as it causes homebrew paths to move
-    # ahead of the mise ones. Must be a universal variable as otherwise the
-    # vendor script gets loaded before this file sets the variable
-    set -Ux MISE_FISH_AUTO_ACTIVATE 0
-
     if test -e /opt/homebrew/bin/brew
       /opt/homebrew/bin/brew shellenv | source
     end

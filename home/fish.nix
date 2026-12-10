@@ -26,12 +26,6 @@
       gp = "git push";
       gpl = "git push --force-with-lease";
       gd = "git diff";
-
-      # Mise
-      mr = {
-        setCursor = true;
-        expansion = "mise run %";
-      };
     };
 
     functions.mkcd = {
