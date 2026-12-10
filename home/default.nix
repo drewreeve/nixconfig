@@ -7,6 +7,7 @@
     ./git.nix
     ./jj.nix
     ./neovim.nix
+    ./nushell.nix
     ./packages.nix
     ./starship.nix
   ];
