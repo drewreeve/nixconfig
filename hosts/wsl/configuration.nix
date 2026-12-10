@@ -15,6 +15,10 @@
   programs.fish.enable = true;
   users.users.nixos.shell = pkgs.fish;
 
+  # Lets programs built for other Linux distributions run, by giving them the
+  # dynamic linker they expect. Claude Code's native installer downloads one.
+  programs.nix-ld.enable = true;
+
   # The NixOS release this machine was first set up with. It decides some
   # defaults, so leave it as is even after upgrading.
   system.stateVersion = "26.11";
