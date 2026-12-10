@@ -3,6 +3,7 @@
 {
   home.packages = with pkgs; [
     age
+    btop
     eza
     fd
     ffmpeg
