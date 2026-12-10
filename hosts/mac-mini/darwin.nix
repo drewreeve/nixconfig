@@ -13,6 +13,20 @@
   programs.zsh.enable = false;
   programs.bash.enable = false;
 
+  # Nix's fish, as installed by home-manager, allowed as a login shell. This
+  # path goes through /etc/static into the store, so it doesn't wait on
+  # /run/current-system, which is recreated at each boot. Set it with
+  # `chsh -s /etc/profiles/per-user/drew/bin/fish`. Homebrew's fish stays
+  # allowed too, as the way back.
+  environment.shells = [
+    "/etc/profiles/per-user/drew/bin/fish"
+    "/opt/homebrew/bin/fish"
+  ];
+
+  # Fish completions from home-manager's packages. nix-darwin's fish module
+  # would link these, but it's turned off along with zsh and bash
+  environment.pathsToLink = [ "/share/fish" ];
+
   homebrew = {
     enable = true;
     casks = [

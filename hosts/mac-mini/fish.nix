@@ -32,6 +32,23 @@
 
     # nix-darwin's commands, such as darwin-rebuild
     fish_add_path --global --append /run/current-system/sw/bin
+
+    # Completions from home-manager's packages, then from Homebrew's (brew,
+    # codex), next to the other vendor completions and ahead of the ones
+    # generated from man pages. Nix's fish only knows ~/.nix-profile, and
+    # Homebrew's fish already has its own folder.
+    set -l dirs
+    for d in /etc/profiles/per-user/$USER/share/fish/vendor_completions.d \
+        /opt/homebrew/share/fish/vendor_completions.d
+      if test -d $d; and not contains -- $d $fish_complete_path
+        set -a dirs $d
+      end
+    end
+    if set -q dirs[1]
+      set -l vendor (string match -e -- vendor_completions.d $fish_complete_path)
+      set -l i (contains -i -- $vendor[-1] $fish_complete_path)
+      set fish_complete_path $fish_complete_path[1..$i] $dirs $fish_complete_path[(math $i + 1)..-1]
+    end
   '';
 
   # OrbStack's docker, kubectl and orb, added to the end of PATH by
