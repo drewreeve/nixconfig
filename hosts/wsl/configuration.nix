@@ -15,6 +15,10 @@
   programs.fish.enable = true;
   users.users.nixos.shell = pkgs.fish;
 
+  # Start the user's systemd services at boot and keep them running while
+  # logged out, so Rex's server and its sessions outlive the terminal
+  users.users.nixos.linger = true;
+
   # Lets programs built for other Linux distributions run, by giving them the
   # dynamic linker they expect. Claude Code's native installer downloads one.
   programs.nix-ld.enable = true;

@@ -11,6 +11,9 @@
       url = "github:nix-community/NixOS-WSL/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Rex's personal server on WSL. Not following nixpkgs, so its binary
+    # cache still matches
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     # For the odd package that stable hasn't caught up with yet
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     home-manager = {
