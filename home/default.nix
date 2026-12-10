@@ -2,6 +2,7 @@
 {
   imports = [
     ./atuin.nix
+    ./direnv.nix
     ./fish.nix
     ./git.nix
     ./jj.nix
