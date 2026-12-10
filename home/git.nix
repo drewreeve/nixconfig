@@ -63,6 +63,9 @@
       "result"
       "result-*"
 
+      # ansible-lint's per-project cache
+      ".ansible/"
+
       ".env"
       "node_modules"
 
