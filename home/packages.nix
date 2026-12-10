@@ -10,6 +10,7 @@
     lazygit
     restic
     ripgrep
+    sops
     tree
     wget
   ];
