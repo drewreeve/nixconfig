@@ -29,6 +29,9 @@
 
   homebrew = {
     enable = true;
+    # Homebrew's GnuPG is the better-trodden build on macOS (pinentry-mac,
+    # smart cards, gpg-agent)
+    brews = [ "gnupg" ];
     casks = [
       "1password-cli"
       "appcleaner"

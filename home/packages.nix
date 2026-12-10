@@ -1,5 +1,5 @@
 # Command-line tools, with their small configs.
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   home.packages = with pkgs; [
     age
@@ -7,14 +7,15 @@
     fd
     ffmpeg
     fzf
-    gnupg
     lazygit
     restic
     ripgrep
     sops
     tree
     wget
-  ];
+  ]
+  # macOS takes gnupg from Homebrew (homebrew.brews in the host's darwin.nix)
+  ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ gnupg ];
 
   programs.bat = {
     enable = true;
