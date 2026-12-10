@@ -30,6 +30,24 @@
   };
   home.sessionVariables.VISUAL = "nvim";
 
+  # Language servers, linters and formatters for files edited outside a
+  # project: config files, shell scripts, Nix. On the normal PATH rather than
+  # in extraPackages so Claude Code's LSP plugins and shell can use them too.
+  # Language-specific tooling (Python, Node, Go...) comes from each project's
+  # devShell through direnv.
+  home.packages = with pkgs; [
+    bash-language-server
+    lua-language-server
+    nixd
+    nixfmt
+    shellcheck # bashls diagnostics
+    shfmt
+    stylua
+    taplo # TOML LSP and formatter
+    vscode-langservers-extracted # jsonls
+    yaml-language-server
+  ];
+
   # Link ~/.config/nvim to config/nvim in this repo's checkout rather than to a
   # read-only copy in the Nix store, so neovim can update nvim-pack-lock.json
   # and edits take effect without a rebuild. Assumes the repo is at ~/.nixconfig.

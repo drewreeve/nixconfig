@@ -56,9 +56,11 @@ now_if_args(function()
     "bashls",
     "jsonls",
     "lua_ls",
+    "nixd",
     "nushell",
     "pyright",
     "ruff",
+    "taplo",
     "yamlls",
   })
 end)
@@ -118,8 +120,10 @@ later(function()
     formatters_by_ft = {
       go = { "goimports", "gofmt" },
       lua = { "stylua" },
+      nix = { "nixfmt" },
       python = { "ruff_format" },
       sh = { "shfmt" },
+      toml = { "taplo" },
       json = { "prettier" },
       javascript = { "prettierd", "prettier", stop_after_first = true },
     },
