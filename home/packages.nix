@@ -1,22 +1,42 @@
 # Command-line tools, with their small configs.
-{ lib, pkgs, ... }:
 {
-  home.packages = with pkgs; [
-    age
-    btop
-    eza
-    fd
-    ffmpeg
-    fzf
-    lazygit
-    restic
-    ripgrep
-    sops
-    tree
-    wget
-  ]
-  # macOS takes gnupg from Homebrew (homebrew.brews in the host's darwin.nix)
-  ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ gnupg ];
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in
+{
+  home.packages =
+    with pkgs;
+    [
+      age
+      btop
+      eza
+      fd
+      ffmpeg
+      fzf
+      lazygit
+      restic
+      ripgrep
+      sops
+      tree
+      wget
+
+      # Runtimes for Claude Code outside a project: python3 for its scripts
+      # and some plugins' skills, node for npx (the Playwright plugin's MCP
+      # server). Projects bring their own versions in a devShell.
+      python3
+      nodejs_26 # the current LTS; plain nodejs is still 24
+      uv # and uvx, for Python tools and MCP servers
+
+      # Cloudflare's CLI. Stable lags well behind: it's moving quickly towards 1.0
+      unstable.cf
+    ]
+    # macOS takes gnupg from Homebrew (homebrew.brews in the host's darwin.nix)
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ gnupg ];
 
   programs.bat = {
     enable = true;
