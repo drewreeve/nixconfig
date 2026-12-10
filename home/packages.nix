@@ -5,6 +5,7 @@
     age
     eza
     fd
+    ffmpeg
     fzf
     gnupg
     lazygit
