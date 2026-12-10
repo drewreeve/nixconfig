@@ -35,8 +35,12 @@ in
       # Cloudflare's CLI. Stable lags well behind: it's moving quickly towards 1.0
       unstable.cf
     ]
-    # macOS takes gnupg from Homebrew (homebrew.brews in the host's darwin.nix)
-    ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ gnupg ];
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+      # macOS takes gnupg from Homebrew (homebrew.brews in the host's darwin.nix)
+      gnupg
+      # macOS has make from the Xcode command line tools
+      gnumake
+    ];
 
   programs.bat = {
     enable = true;
