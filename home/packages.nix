@@ -19,6 +19,7 @@ in
       ffmpeg
       fzf
       lazygit
+      nh # make clean
       restic
       ripgrep
       sops

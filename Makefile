@@ -6,7 +6,7 @@ else
 REBUILD := nixos-rebuild
 endif
 
-.PHONY: switch build update
+.PHONY: switch build update clean clean-dry
 
 # Apply the system and home configuration
 switch:
@@ -19,3 +19,13 @@ build:
 # Move every flake input to its latest commit (then `make switch`)
 update:
 	nix flake update
+
+# Delete old generations of every profile (system, home-manager), keeping the
+# last 5 and any from the past 30 days, then the store paths nothing uses.
+# nh asks for sudo itself.
+clean:
+	nh clean all --keep 5 --keep-since 30d
+
+# Show what `make clean` would delete, without deleting anything
+clean-dry:
+	nh clean all --keep 5 --keep-since 30d --dry
