@@ -1,7 +1,13 @@
 # Settings specific to NixOS on WSL.
-{ inputs, pkgs, ... }:
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
 let
   unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+  signingKey = "${config.home.homeDirectory}/.ssh/id_ed25519_signing";
 in
 {
   imports = [ inputs.rex.homeManagerModules.default ];
@@ -29,6 +35,18 @@ in
     enable = true;
     # Leave ssh's own defaults rather than home-manager's copies of them
     enableDefaultConfig = false;
+  };
+
+  # Signing with a key kept on this machine. It's added to GitHub as its
+  # own Signing Key, so it can be revoked on its own. Create it
+  # once; see the README.
+  programs.git.settings = {
+    user.signingkey = signingKey;
+    commit.gpgsign = true;
+  };
+  programs.jujutsu.settings = {
+    signing.key = signingKey;
+    revsets.git-sign-on-push = "~signed() & mine()";
   };
 
   # Programs installed outside Nix: Claude Code's native installer puts it in

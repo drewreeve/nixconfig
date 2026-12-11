@@ -24,12 +24,11 @@
         "@-"
       ];
 
-      # Sign lazily: signing on push is enabled per machine in
-      # ~/.config/jj/conf.d/local.toml, outside this repo
+      # Sign lazily: the key and signing on push are set per machine, in its
+      # host module or in ~/.config/jj/conf.d/local.toml
       signing = {
         behavior = "drop";
         backend = "ssh";
-        key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKzCvDYbBhQReFUW60WX8abSOWbQav72LVV9Llm+AJJ2";
       };
 
       ui.default-command = "log";

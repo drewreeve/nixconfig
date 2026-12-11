@@ -43,3 +43,13 @@ is managed by Nix):
 curl -fsSL https://claude.ai/install.sh | bash
 rex skill setup --agent claude --session-naming
 ```
+
+Git and jj sign with a key that stays on this machine. Create it, then add
+the public key to GitHub as a Signing Key
+([github.com/settings/ssh/new](https://github.com/settings/ssh/new), key type
+"Signing Key"). Commits fail until the key exists.
+
+```sh
+ssh-keygen -t ed25519 -N '' -C "druwin-nixos git signing" -f ~/.ssh/id_ed25519_signing
+cat ~/.ssh/id_ed25519_signing.pub
+```

@@ -6,8 +6,9 @@
       user = {
         name = "Drew Reeve";
         email = "dru.reeve@gmail.com";
-        signingkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKzCvDYbBhQReFUW60WX8abSOWbQav72LVV9Llm+AJJ2";
       };
+      # Each machine names its own signing key: in its host module, or in
+      # ~/.gitconfig.local
       gpg.format = "ssh";
 
       alias = {
