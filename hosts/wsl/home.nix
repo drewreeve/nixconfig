@@ -1,7 +1,13 @@
 # Settings specific to NixOS on WSL.
-{ inputs, ... }:
+{ inputs, pkgs, ... }:
+let
+  unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in
 {
   imports = [ inputs.rex.homeManagerModules.default ];
+
+  # yt-dlp from unstable: sites break it often, and stable's fixes lag
+  home.packages = [ unstable.yt-dlp ];
 
   # A personal Rex server, as the systemd user service `rex`, reachable over
   # Rex's built-in Tailscale. After a change here, run
