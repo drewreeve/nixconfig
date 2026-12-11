@@ -14,6 +14,22 @@
     "flakes"
   ];
 
+  # Each week, delete old generations of every profile (system, home-manager)
+  # but keep the last 5 and any from the past 30 days, then the store paths
+  # nothing points to any more. nh's cleaner replaces nix.gc, which can only
+  # keep by age.
+  programs.nh = {
+    enable = true;
+    clean = {
+      enable = true;
+      dates = "weekly";
+      extraArgs = "--keep 5 --keep-since 30d";
+    };
+  };
+  # Deduplicate identical files in the store on a timer (safer than
+  # auto-optimise-store, which does it on every build)
+  nix.optimise.automatic = true;
+
   # Fish as the login shell. The system module is needed as well as
   # home-manager's, so fish is listed in /etc/shells and gets NixOS's paths
   programs.fish.enable = true;
