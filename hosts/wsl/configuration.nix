@@ -4,6 +4,10 @@
   wsl.enable = true;
   # The image's default user, kept so a fresh install needs no user change
   wsl.defaultUser = "nixos";
+  # Use the Windows NVIDIA driver: links the libraries WSL provides in
+  # /usr/lib/wsl/lib (libcuda, nvidia-smi...) into /run/opengl-driver, where
+  # Nix-built programs look for them. No Linux driver is needed.
+  wsl.useWindowsDriver = true;
 
   nix.settings.experimental-features = [
     "nix-command"
