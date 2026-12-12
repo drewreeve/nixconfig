@@ -1,5 +1,5 @@
 # System settings for NixOS on WSL, applied by nixos-rebuild.
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   wsl.enable = true;
   # The image's default user, kept so a fresh install needs no user change
@@ -42,6 +42,31 @@
   # Lets programs built for other Linux distributions run, by giving them the
   # dynamic linker they expect. Claude Code's native installer downloads one.
   programs.nix-ld.enable = true;
+
+  # Docker running natively in WSL (the Mac uses OrbStack instead). Being in
+  # the docker group lets the user run docker without sudo.
+  virtualisation.docker.enable = true;
+  users.users.nixos.extraGroups = [ "docker" ];
+
+  # GPU access in containers: `docker run --device nvidia.com/gpu=all ...`.
+  # The toolkit generates a CDI spec for the GPU at boot, and the module turns
+  # on Docker's CDI support. The CDI spec itself brings in the Windows
+  # driver's libraries and nvidia-smi from /usr/lib/wsl.
+  hardware.nvidia-container-toolkit = {
+    enable = true;
+    # The driver comes from Windows (useWindowsDriver above), not a NixOS
+    # module, so skip the check that one is installed
+    suppressNvidiaDriverAssertion = true;
+    # These would come from a Linux driver package, which WSL doesn't have
+    mount-nvidia-executables = false;
+    # NixOS disables this hook by default, but on WSL it's what puts
+    # nvidia-smi on the container's PATH (linked from the driver store)
+    disable-hooks = [ ];
+  };
+  # The toolkit module reads the driver from here regardless. Point it at the
+  # Windows driver's libraries that NixOS-WSL links, rather than the default
+  # Linux driver, which is unfree and wouldn't match the Windows one.
+  hardware.nvidia.package = config.wsl.wslLib;
 
   # The NixOS release this machine was first set up with. It decides some
   # defaults, so leave it as is even after upgrading.
