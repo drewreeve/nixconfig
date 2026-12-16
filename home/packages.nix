@@ -18,6 +18,7 @@ in
       fd
       ffmpeg
       fzf
+      jq
       lazygit
       nh # make clean
       restic
