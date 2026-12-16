@@ -1,5 +1,10 @@
 # System settings for NixOS on WSL, applied by nixos-rebuild.
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   wsl.enable = true;
   # The image's default user, kept so a fresh install needs no user change
@@ -67,6 +72,12 @@
   # Windows driver's libraries that NixOS-WSL links, rather than the default
   # Linux driver, which is unfree and wouldn't match the Windows one.
   hardware.nvidia.package = config.wsl.wslLib;
+
+  # 1Password CLI (`op`), from Homebrew on the Mac. The module installs it with
+  # the setgid wrapper it needs to talk to a 1Password desktop app. It's
+  # unfree, so allow just this package.
+  programs._1password.enable = true;
+  nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "1password-cli";
 
   # The NixOS release this machine was first set up with. It decides some
   # defaults, so leave it as is even after upgrading.
